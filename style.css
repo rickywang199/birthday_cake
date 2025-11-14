@@ -1,0 +1,195 @@
+:root {
+    --vanilla: #f0e4d0;
+    --vanilla-light: #f5eada;
+    --chocolate: #553c13;
+    --chocolate-shadow: #3f2c0d;
+}
+
+body{
+    background-color: #333;
+    margin: 0;
+}
+
+.cake{
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    top: 50%;
+    left: 50%;
+    margin-top: -70px;
+    margin-left: -125px;
+}
+
+.cake > * {
+    position: absolute;
+}
+
+
+.plate{
+    position: absolute;
+    width: 270px;
+    height: 110px;
+    bottom: 30px;
+    left: -10px;
+    background-color: #ccc;
+    border-radius: 50%;
+    box-shadow: 
+        0 2px 0 #b3b3b3,
+        0 4px 0 #b3b3b3,
+        0 5px 40px rgba(0, 0, 0, 0.5);
+}
+
+.layer{
+    position: absolute;
+    display: block;
+    width: 250px;
+    height: 100px;
+    background-color: var(--chocolate);
+    border-radius: 50%;
+    box-shadow:
+        0 2px 0 #5c4015,
+        0 4px 0 #4e3712,
+        0 6px 0 #4a3411,
+        0 8px 0 #35240b,
+        0 10px 0 #35240b,
+        0 12px 0 #3f2c0d,
+        0 14px 0 #35240b,
+        0 16px 0 #35240b,
+        0 18px 0 #35240b,
+        0 20px 0 #35240b,
+        0 22px 0 #35240b,
+        0 24px 0 #35240b,
+        0 26px 0 #35240b,
+        0 28px 0 #35240b,
+        0 30px 0 #35240b;
+}
+
+.layer-top{ top: 0px;}
+.layer-middle{ top: 33px;}
+.layer-bottom{ top: 66px;}
+
+.icing{
+    /* top: 5px; */
+    /* left: 10px; */
+    position: relative;
+    width: 250px;
+    height: 85px;
+    border-radius: 50%;
+    background-color: var(--vanilla);
+    box-shadow: 
+        0 2px 0 var(--vanilla-light),
+        0 4px 0 var(--vanilla-light);
+}
+
+.icing::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    bottom: 6px;
+    left: 5px;
+    background-color: var(--vanilla-light);
+    border-radius: 50%;
+    box-shadow:
+        0 0 4px var(--vanilla),
+        0 0 4px var(--vanilla),
+        0 0 4px var(--vanilla);
+    z-index: 1;
+}
+
+
+.sprinkle {
+    position: absolute;
+    width: 10px;
+    height: 3px;
+    background: red;
+    border-radius: 2px;
+    transform: rotate(var(--r));
+    left: var(--x);
+    top: var(--y);
+    z-index: 2;                /* ✅ add this */
+}
+
+/* Individual sprinkle colors + locations */
+.sprinkle:nth-child(1) { --x: 40px; --y: 30px; --r: 20deg; background: #ff6b6b; }
+.sprinkle:nth-child(2) { --x: 75px; --y: 45px; --r: -10deg; background: #48dbfb; }
+.sprinkle:nth-child(3) { --x: 95px; --y: 25px; --r: 40deg; background: #feca57; }
+.sprinkle:nth-child(4) { --x: 120px; --y: 8px;  --r: -25deg; background: #ff9ff3; }
+.sprinkle:nth-child(5) { --x: 140px; --y: 37px; --r: 15deg; background: #1dd1a1; }
+.sprinkle:nth-child(6) { --x: 170px; --y: 12px; --r: -20deg; background: #54a0ff; }
+.sprinkle:nth-child(7) { --x: 190px; --y: 42px; --r: 5deg; background: #326b36; }
+.sprinkle:nth-child(8) { --x: 198px; --y: 25px; --r: 40deg; background: #c3f11a; }
+.sprinkle:nth-child(9) { --x: 130px; --y: 60px; --r: -15deg; background: #d419cb; }
+
+.side-drip1{
+    top: 50px;
+    background-color: var(--vanilla);
+    height: 40px;
+    width:  25px;
+    transform: skewY(30deg);
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 100px;
+}
+
+
+.middle-drip1{
+    top: 56px;
+    left: 27px;
+    background-color: var(--vanilla);
+    height: 50px;
+    width:  40px;
+    transform: skewY(10deg);
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 35px;
+}
+.middle-drip2{
+    top: 80px;
+    left: 69px;
+    background-color: var(--vanilla);
+    height: 47px;
+    width:  40px;
+    transform: skewY(5deg);
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+.middle-drip3{
+    top: 65px;
+    left: 111px;
+    background-color: var(--vanilla);
+    height: 50px;
+    width:  40px;
+    transform: skewY(-3deg);
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+.middle-drip4{
+    top: 58px;
+    left: 153px;
+    background-color: var(--vanilla);
+    height: 50px;
+    width:  40px;
+    transform: skewY(-5deg);
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+.middle-drip5{
+    top: 60px;
+    left: 195px;
+    background-color: var(--vanilla);
+    height: 70px;
+    width:  37px;
+    transform: skewY(-10deg);
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+.side-drip2{
+    top: 50px;
+    left: 231px;
+    background-color: var(--vanilla);
+    height: 40px;
+    width:  19px;
+    transform: skewY(-20deg);
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 100px;
+}
+
