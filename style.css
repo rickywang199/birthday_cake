@@ -6,7 +6,7 @@
 }
 
 body{
-    background-color: #333;
+    background-color: #363533;
     margin: 0;
 }
 
@@ -114,7 +114,7 @@ body{
 .sprinkle:nth-child(1) { --x: 40px; --y: 30px; --r: 20deg; background: #ff6b6b; }
 .sprinkle:nth-child(2) { --x: 75px; --y: 45px; --r: -10deg; background: #48dbfb; }
 .sprinkle:nth-child(3) { --x: 95px; --y: 25px; --r: 40deg; background: #feca57; }
-.sprinkle:nth-child(4) { --x: 120px; --y: 8px;  --r: -25deg; background: #ff9ff3; }
+.sprinkle:nth-child(4) { --x: 72px; --y: 15px;  --r: -25deg; background: #ff9ff3; }
 .sprinkle:nth-child(5) { --x: 140px; --y: 37px; --r: 15deg; background: #1dd1a1; }
 .sprinkle:nth-child(6) { --x: 170px; --y: 12px; --r: -20deg; background: #54a0ff; }
 .sprinkle:nth-child(7) { --x: 190px; --y: 42px; --r: 5deg; background: #326b36; }
@@ -193,3 +193,107 @@ body{
     border-bottom-right-radius: 100px;
 }
 
+.candle{
+    top: -17px;
+    left: 118px;
+    height: 50px;
+    width: 13px;
+    z-index: 10;
+    background-color: #7B020B;
+    border-radius: 8px / 4px;
+    position: absolute;
+}
+
+.candle::before{
+    content: "";
+    position: absolute;
+    height: 8px;
+    width: 13px;
+    background-color: #9b050f ;
+    border-radius: 50%;
+}
+
+.flame{
+    position: absolute;
+    top: -33px;
+    height: 35px;
+    width: 13px;
+    border-radius: 10px 10px 10px 10px / 25px 25px 10px 10px;
+    background-color: orange;
+    z-index: 10;
+    box-shadow: 
+        0 0 10px rgba(255,165,0,0.5),
+        0 0 20px rgba(255,165,0,0.5),
+        0 0 60px rgba(255,165,0,0.5),
+        0 0 80px rgba(255,165,0,0.5);
+    transform-origin: 50% 90%;
+    animation: flicker 1s ease-in-out alternate infinite;
+}
+
+@keyframes flicker {
+    0%{
+        transform: skewX(5deg);
+        box-shadow: 
+            0 0 10px rgba(255,165,0,0.2),
+            0 0 20px rgba(255,165,0,0.2),
+            0 0 60px rgba(255,165,0,0.2),
+            0 0 80px rgba(255,165,0,0.2);
+    }
+    25%{
+        transform: skewX(-7deg);
+        box-shadow: 
+            0 0 10px rgba(255,165,0,0.5),
+            0 0 20px rgba(255,165,0,0.5),
+            0 0 60px rgba(255,165,0,0.5),
+            0 0 80px rgba(255,165,0,0.5);
+    }
+    50%{
+        transform: skewX(7deg);
+        box-shadow: 
+            0 0 10px rgba(255,165,0,0.3),
+            0 0 20px rgba(255,165,0,0.3),
+            0 0 60px rgba(255,165,0,0.3),
+            0 0 80px rgba(255,165,0,0.3);
+    }
+    75%{
+        transform: skewX(-7deg);
+        box-shadow: 
+            0 0 10px rgba(255,165,0,0.5),
+            0 0 20px rgba(255,165,0,0.5),
+            0 0 60px rgba(255,165,0,0.5),
+            0 0 80px rgba(255,165,0,0.5);
+    }
+     100%{
+        transform: skewX(5deg);
+        box-shadow: 
+            0 0 10px rgba(255,165,0,0.5),
+            0 0 20px rgba(255,165,0,0.5),
+            0 0 60px rgba(255,165,0,0.5),
+            0 0 80px rgba(255,165,0,0.5);
+    }
+}
+
+.birthday_msg{
+    font-family: 'Fredoka One', cursive;
+    position: absolute;
+    transform-origin: 50%;
+    top: 150px;
+    left: 400px;
+    /* font-style: oblique; */
+    font-size: 60px;
+    color: #d419cb;
+}
+
+.birthday_msg span { 
+    display: inline-block;
+    animation: bounce 1s infinite;
+    transform-origin: 50% 100%;
+    animation-delay: calc(var(--i) * 0.1s); /* creates the wave effect */
+    transform-origin: bottom;
+}
+
+@keyframes bounce {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
